@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Student;
+use App\Models\Course;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Http\Request;
 use App\Http\Controllers\UserController;
@@ -80,4 +81,74 @@ Route::delete('/students/{id}', function($id)
         'success',
         'Student deleted successfully'
     );
+});
+
+// start of course create
+Route::get('/courses', function () {
+    return view('course.list', [
+        'courses' => Course::all(),
+    ]);
+})->name('courses.index');
+
+Route::get('/courses/create', function()
+{
+    return view("course.create");
+});
+
+Route::post('/courses', function(Request $request)
+{
+    $validated = $request->validate([
+        'name'=>'required|max:255|string',
+        'description'=>'nullable',
+        'duration'=>'integer|required',
+        'fee'=>'required',
+        'difficulty'=>'nullable',
+        'is_active'=>'required'    
+        ]);
+    $course = Course::create($validated);
+    return redirect()->route('courses.index')
+    ->with('success', "Course {$course->name} created successfully!");
+});
+// course detail
+Route::get('/courses/{id}', function($id)
+{
+    $course = Course::findOrFail($id);
+    return view('course.detail', 
+    [
+        'course' => $course
+    ]
+    );
+}
+);
+// edit course
+Route::get('/courses/{id}', function($id)
+{
+    $course = Course::findOrFail($id);
+    return view('course.edit', [
+        'course' => $course
+    ]);
+});
+
+Route::put('/courses/{id}', function (Request $request, $id) {
+    $course = Course::findOrFail($id);
+
+    $validated = $request->validate([
+        'name'=>'required|max:255|string',
+        'description'=>'string',
+        'duration'=>'required',
+        'fee'=>'required',
+        'difficulty'=>'required',
+        'status'=>'required'
+    ]);
+    $course->update[$validated];
+    return redirect('/courses/'.$course->id)
+    ->with('success', "Course updated succesfully");
+});
+// delte course
+Route::delete('/course/{id}', function ($id) {
+    $course = Course::findOrFail($id);
+
+    $course->delete();
+    return redirect('/courses')
+    ->with('success', 'Course deleted successfully');
 });
