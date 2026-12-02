@@ -41,7 +41,12 @@ route::put('/students/{id}', [StudentController::class, 'update'])
 
 // delete student
 route::delete('/students/{id}', [StudentController::class, 'destroy'])
-->name('studetns.destroy');
+->name('students.destroy');
+
+// all seven routes made into one
+Route::resource('students', StudentController::class);
+
+
 
 // start of course create
 Route::get('/courses', function () {

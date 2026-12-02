@@ -16,8 +16,7 @@ class StudentController extends Controller
         ]);
     }
     // detail of single student
-    public function show($id) {
-    $student = Student::findOrFail($id);
+    public function show(Student $student) {
     return view('student.detail', [
         'student' => $student,
     ]);
@@ -31,45 +30,25 @@ class StudentController extends Controller
 
     public function store(Request $request)
     {
-        $validated = $request->validate(
-            [
-                'name' => 'required|string|max:250',
-                'email' => 'required|email|max:255|unique:students,email',
-                'phone' => 'required|string|max:20',
-                'address' => 'nullable|string|max:259',
-                'date_of_birth' => 'nullable|date'
-            ]
-        );
-        $student = Student::create($validated);
+        $student = Student::create($request->validate($this->rules()));
         return redirect()
         ->route('students.index')
         ->with('success', "Student {$student->name} created successfully!");
     }
 
+
     // edit
-    public function edit($id)  {
-        $student = Student::firstOrFail($id);
+    public function edit(Student $student)  {
+        
         return view('student.edit', 
         [
-            'student' => $student
+            'student' => $student,
         ]);
     }
     // update
-    public function update(Request $request, $id) {
-        $student = Student::findOrFail($id);
+    public function update(Request $request, Student $student) {
 
-        $validated = $request->validate(
-            [
-                'name' => 'required|max:255|string',
-                'email' => 'email|required|max:255',
-                    Rule::unique('students')->ignore($student->id),
-                'phone' => 'required|string|max:10',
-                'address' => 'nullable|string|max:250',
-                'date_of_birth' => 'nullable|string|max:500'
-            ]
-        );
-
-        $student->update($validated);
+        $student->update($request->validate($this->rules()));
 
         return redirect()
         ->route('students.show', $student->id)
@@ -78,13 +57,25 @@ class StudentController extends Controller
 
     // delte logic. 
     // remove studetn row by id
-    public function destroy($id) {
-        $student = Student::findOrFail($id);
+    public function destroy(Student $student) {
         $student->delete();
 
         return redirect()
         ->route('students.index')
-        ->with('success', 'Student delted successfully')
+        ->with('success', 'Student deleted successfully')
         ;
     }
+
+    // for DRY problem. similar validation is used for store and update function
+    private function rules(?Student $student = null) : array {
+        return
+        [
+            'name' => 'required|max:255|string',
+            'email' => ['required', 'email', 'max:255', Rule::unique('students')->ignore($student?->id)],
+            'phone' => 'required|string|max:10',
+            'address' => 'nullable|string|max:500',
+            'date_of_birth' => 'nullable|date'
+        ];
+    }
+
 }
