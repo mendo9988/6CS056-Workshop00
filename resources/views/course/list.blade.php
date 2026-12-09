@@ -1,55 +1,47 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Create Course</title>
-</head>
-<body>
-    <h1>Course</h1>
-    @session('success')
-        <p>{{ session('success') }}</p>
-    @endsession
-    <a href="/courses/create">Create Course</a>
-    <table border="1" cellpadding="10">
-        <thead>
-            <tr>ID</tr>
-            <tr>Name</tr>
-            <tr>Description</tr>
-            <tr>Duration</tr>
-            <tr>Fee</tr>
-            <tr>Difficulty</tr>
-            <tr>Status</tr>
-        </thead>
-        <tbody>
-            @forelse ($courses as $course)
-                <tr>
-                    <td>{{ $course->id }}</td>
-                    <td>{{ $course->name }}</td>
-                    <td>{{ $course->description }}</td>
-                    <td>{{ $course->duration }}</td>
-                    <td>{{ $course->fee }}</td>
-                    <td>{{ $course->difficulty }}</td>
-                    <td>{{ $course->status }}</td>
-                    <td>
-                        <a href="/courses/{{ $course->id }}">View</a>
-                    
-                        <a href="/courses/{{ $course->id }}/edit">Edit</a>
-                        <form action="/courses/{{ $course->id }}" method="POST" style="display: inline-block;"
-                        @csrf
-                        @method('DELETE')
-                        >
-                        <button type="submit">Delete</button>
+@extends('components.layouts.app')
 
-                        </form>
-                    </td>
-                </tr>
-                @empty
+@section('title', 'Courses')
+
+    @section('content')
+        <h1>Courses</h1>
+        <a href="{{ route('courses.create') }}" class="btn">Create Course</a>
+
+        <table>
+            <thead>
                 <tr>
-                    <td colspan="5">No students found</td>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Duration</th>
+                    <th>Fee</th>
+                    <th>Difficulty</th>
+                    <th>Active</th>
+                    <th>Actions</th>
                 </tr>
-            @endforelse
-        </tbody>
-    </table>
-</body>
-</html>
+            </thead>
+            <tbody>
+                @forelse($courses as $course)
+
+                    <tr>
+                        <td>{{ $course->id }}</td>
+                        <td>{{ $course->name }}</td>
+                        <td>{{ $course->duration }}</td>
+                        <td>{{ number_format($course-fee, 2) }}</td>
+                        <td>{{ $course->difficulty }}</td>
+                        <td>{{ $course->is_active ? 'Yes' : 'No'}}</td>
+                        <td>
+                            <a href="{{ route('courses.show', $course) }}"></a>
+                            <a href="{{ route('courses.edit', $course) }}"></a>
+                            <x-delete-form :action="route('courses.destroy', $course)">
+                        </td>
+                    </tr>
+                    @empty
+                    <tr>
+                        <td colspan="7">No courses found</td>
+                    </tr>
+                    @endforelse
+            </tbody>
+        </table>
+
+    @endsection
+
+@endsection
