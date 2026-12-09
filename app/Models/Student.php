@@ -20,4 +20,8 @@ class Student extends Model
             'date_of_birth' => 'date'
         ];
     }
+
+    protected function age() : Attribute {
+        return Attribute::get(fn () => $this->date_of_birth?->age);
+    }
 }
