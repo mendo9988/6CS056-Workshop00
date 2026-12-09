@@ -9,12 +9,14 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
 </head>
 <body>
-    <x-navbar />
+    @include('partials.navbar')
+
     <main class="container">
         <x-alert />
         {{ $slot }}
 
     </main>
-    <x-footer />
+    @include('partials.footer') 
+
 </body>
 </html>

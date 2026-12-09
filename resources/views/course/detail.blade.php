@@ -1,8 +1,4 @@
-@extends('components.layouts.app')
-
-@section('title', 'Course Details')
-
-@section('content')
+<x-layouts.app title="Course Details">
         <h1>Course Details</h1>
         <p>
             <strong>ID:</strong>
@@ -35,10 +31,9 @@
             <strong>Status:</strong>
             {{ $course->is_active ? 'Yes' : 'No' }}
         </p>
-        <a href="{{ route('courses.edit', $course) }}">
+        <a href="{{ route('courses.edit', $course) }}" class="btn">
             Edit course
         </a>
-        <br>
-        <a href="/courses">Back to courses</a>
+        <a href="{{ route('courses.index') }}">Back to courses</a>
  
-@endsection
+</x-layouts.app>

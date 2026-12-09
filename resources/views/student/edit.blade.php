@@ -4,7 +4,8 @@
     <form action="{{ route('students.update', $student) }}" method="POST">
         @csrf
         @method('PUT')
-        <x-students-form :student="$student" />
+        @include('student._form')
+        <!-- <x-students.form :student="$student" /> -->
 
         <button type="submit" class="btn">
             Update Student
@@ -12,4 +13,4 @@
         <a href="{{ route('students.show', $student) }}"></a>
 
     </form>
-</x-layouts>
+</x-layouts.app>

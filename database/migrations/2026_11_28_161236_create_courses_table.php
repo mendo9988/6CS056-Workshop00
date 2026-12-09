@@ -19,7 +19,7 @@ return new class extends Migration
             $table->string('description')->nullable();
             $table->integer('duration');
             $table->decimal('fee');
-            $table->enum('difficulty', ['easy', 'medium', 'hard'])->nullable();
+            $table->enum('difficulty', ['Easy', 'Medium', 'Hard'])->nullable();
             $table->boolean('is_active');
             $table->timestamps();
         });

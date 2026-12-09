@@ -1,8 +1,4 @@
-@extends('components.layouts.app')
-
-@section('title', 'Edit Course')
-
-@section('content')
+<x-layouts.app title="Edit Course">
     <h1>Edit course</h1>
     
     <form action="{{ route('courses.update', $course) }}" method="POST">
@@ -14,4 +10,4 @@
         
     </form>
 
-@endsection
+</x-layouts.app>

@@ -48,10 +48,10 @@ class StudentController extends Controller
     // update
     public function update(Request $request, Student $student) {
 
-        $student->update($request->validate($this->rules()));
+        $student->update($request->validate($this->rules($student)));
 
         return redirect()
-        ->route('students.show', $student->id)
+        ->route('students.show', $student)
         ->with('success', 'Student updated successfully');
     }
 
