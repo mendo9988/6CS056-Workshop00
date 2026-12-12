@@ -2,7 +2,7 @@
 
 namespace App\Http\Requests\Student;
 
-use Illuminate\Contracts\Validation\ValidationRule;
+use Illuminate\Validation\Rule;
 use Illuminate\Foundation\Http\FormRequest;
 
 class StoreStudentRequest extends FormRequest
@@ -18,13 +18,13 @@ class StoreStudentRequest extends FormRequest
     /**
      * Get the validation rules that apply to the request.
      *
-     * @return array<string, ValidationRule|array<mixed>|string>
+     * @return array<string, Rule|array<mixed>|string>
      */
     public function rules(): array
     {
         return [
             'name' => 'required|max:255|string',
-            'email' => 'required|max:255|email|unique:students, email',
+            'email' => 'required|max:255|email|unique:students,email',
             'phone' => 'required|string|max:20',
             'address' => 'nullable|string|max:500',
             'date_of_birth' => 'nullable|date',
