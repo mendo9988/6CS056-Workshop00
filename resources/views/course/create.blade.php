@@ -1,13 +1,23 @@
-<x-layouts.app title="Create Course">
-    <h1>Create Course</h1>
+<x-layouts.app title="Create Course" :narrow="true">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">Create Course</h1>
+            <p class="page-subtitle">Add a new training course to the institute catalog.</p>
+        </div>
+        <a href="{{ route('courses.index') }}" class="btn btn-secondary">&larr; Back to Courses</a>
+    </div>
 
-    <form action="{{ route('courses.store') }}" method="POST">
-        @csrf
+    <div class="card">
+        <div class="card-body">
+            <form action="{{ route('courses.store') }}" method="POST">
+                @csrf
+                <x-courses._form :course="new \App\Models\Course(['is_active' => true])" />
 
-        @include('course._form')
-
-        <button type="submit" class="btn">Create Course</button>
-        <a href="{{ route('courses.index') }}">Cancel</a>
-    </form>
-
+                <div class="form-actions">
+                    <a href="{{ route('courses.index') }}" class="btn btn-secondary">Cancel</a>
+                    <button type="submit" class="btn btn-primary">Create Course</button>
+                </div>
+            </form>
+        </div>
+    </div>
 </x-layouts.app>
