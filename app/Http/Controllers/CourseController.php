@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Course;
 use Illuminate\Http\Request;
 use Illuminate\Validation\Rule;
+
 class CourseController extends Controller
 {
     /**
@@ -13,6 +14,7 @@ class CourseController extends Controller
     public function index()
     {
         $courses = Course::all();
+
         return view('course.list', ['courses' => $courses]);
     }
 
@@ -24,17 +26,16 @@ class CourseController extends Controller
         return view('course.create');
     }
 
-    
-
     /**
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
     {
         $course = Course::create($request->validate($this->rules()));
+
         return redirect()
-        ->route('courses.index')
-        ->with('sucess', "Course {$course->name} created cussessfully");
+            ->route('courses.index')
+            ->with('sucess', "Course {$course->name} created cussessfully");
     }
 
     /**
@@ -61,9 +62,8 @@ class CourseController extends Controller
     // the 2nd parameter replaces findorFail code
     public function update(Request $request, Course $course)
     {
-        // previously did this 
+        // previously did this
         // $course = Course::findOrFail($id);
-
 
         // $validated = $request->validate([
         //     'name' => 'required|string|max:255',
@@ -75,10 +75,11 @@ class CourseController extends Controller
         // ]);
 
         // used DRY rule to replace the above code
-        $course->update($request->validate($this->rules($course)));
+        $course->update($request->validate($this->rules()));
+
         return redirect()
-        ->route('courses.show', $course)
-        ->with('success', 'Course created successfully');
+            ->route('courses.show', $course)
+            ->with('success', 'Course created successfully');
     }
 
     /**
@@ -89,18 +90,19 @@ class CourseController extends Controller
         $course->delete();
 
         return redirect()
-        ->route('courses.index')
-        ->with('success', 'Course deleted successfully!');
+            ->route('courses.index')
+            ->with('success', 'Course deleted successfully!');
     }
 
-    private function rules():array  {
+    private function rules(): array
+    {
         return [
-            'name' => 'required|string|max:255',
-            'description' => 'string|required|max:500',
-            'duration' => 'integer',
-            'fee' => 'decimal',
-            'difficulty' => 'enum',
-            'is_active' => 'tinyint',
+            'name' => ['required', 'string', 'max:255'],
+            'description' => ['nullable', 'string', 'max:255'],
+            'duration' => ['required', 'integer', 'min:1'],
+            'fee' => ['required', 'numeric', 'min:0'],
+            'difficulty' => ['required', Rule::in(['Easy', 'Medium', 'Hard'])],
+            'is_active' => ['required', 'boolean'],
         ];
     }
 }
