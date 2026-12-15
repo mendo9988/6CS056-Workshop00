@@ -22,6 +22,25 @@ class CourseController extends Controller
         return view('course.list', ['courses' => $courses]);
     }
 
+    public function search(Request $request)
+    {
+        $search = trim((string) $request->query('search', ''));
+        $isAdmin = $request->user()->role === 'admin';
+
+        $query = $isAdmin
+            ? Course::with('user:id,name,email')->latest()
+            : $request->user()->courses()->latest();
+
+        if ($search !== '') {
+            $query->where('name', 'like', "%{$search}%");
+        }
+
+        return response()->json([
+            'courses'  => $query->get(),
+            'is_admin' => $isAdmin,
+        ]);
+    }
+
     /**
      * Show the form for creating a new resource.
      */
@@ -103,6 +122,8 @@ class CourseController extends Controller
             ->route('courses.index')
             ->with('success', 'Course deleted successfully!');
     }
+
+    
 
     private function rules(): array
     {
