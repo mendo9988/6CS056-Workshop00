@@ -1,4 +1,6 @@
 <x-layouts.app title="Students">
+    <h1 class="text-3xl font-semibold text-red-600">tailwind css is working</h1>
+
     <h1>Students</h1>
     <a href="{{ route('students.create') }}" class="btn">Create Student</a>
     <div class="form-group" style="max-width: 380px; margin-bottom: 1.25rem;">
