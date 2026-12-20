@@ -13,6 +13,6 @@ config/sanctum.php
 node_modules/
 opencode.json
 package-lock.json
-#public/build/
+public/build/
 public/fonts-manifest.dev.json
 public/hot
