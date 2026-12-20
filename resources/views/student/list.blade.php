@@ -1,61 +1,59 @@
 <x-layouts.app title="Students">
-    <h1 class="text-3xl font-semibold text-red-600">tailwind css is working</h1>
 
-    <h1>Students</h1>
-    <a href="{{ route('students.create') }}" 
-    class=
-    "bg-[#0353a4] hover:bg-[#023e7d]
+    <h1 class="text-5xl text-shadow-lg font-bold text-center">Students</h1>
+    <div class="">
+
+        <a href="{{ route('students.create') }}" class="bg-[#808D7C] hover:bg-[#5F6F65]
     text-white
     px-2 py-1
     rounded-md
     cursor-pointer
-    "
-    >Create Student</a>
-    <div class="form-group" style="max-width: 380px; margin-bottom: 1.25rem;">
-        <label for="student-search">Search Students</label>
-        <input
-            type="search"
-            id="student-search"
-            class="form-control"
-            placeholder="Search students..."
-            autocomplete="off"
-        >
+    ">Create Student</a>
+        <div class="" style="max-width: 380px; margin-bottom: 1.25rem;">
+            <label for="student-search">Search Students</label>
+            <input type="search" id="student-search" class="border-1 rounded-md px-2 py-1"
+                placeholder="Search students..." autocomplete="off">
+        </div>
     </div>
-    <table>
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>Name</th>
-                <th>Email</th>
-                <th>Phone</th>
-                <th>Actions</th>
-            </tr>
-        </thead>
-        <tbody id="student-table-body">
-            {{-- Students will be loaded using Fetch API --}}
-        </tbody>
-    </table>
+    <div class="overflow-x-auto bg-[#F5F5F0] rounded-lg border">
 
-    <div id="student-pagination" style="display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem;">
-        <button type="button" id="student-previous" 
-        class=
-    "bg-[#0353a4] hover:bg-[#023e7d]
-    text-white
-    px-2 py-1
-    rounded-md
-    cursor-pointer
+        <table class="table-auto w-full min-w-[10pc] ">
+            <thead>
+                <tr>
+                    <th class="border border-gray-300 dark:border-gray-600">ID</th>
+                    <th class="border border-gray-300 dark:border-gray-600">Name</th>
+                    <th class="border border-gray-300 dark:border-gray-600">Email</th>
+                    <th class="border border-gray-300 dark:border-gray-600">Phone</th>
+                    <th class="border border-gray-300 dark:border-gray-600">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="student-table-body">
+                {{-- Students will be loaded using Fetch API --}}
+            </tbody>
+        </table>
+    </div>
+
+    <div id="student-pagination"
+        style="display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem;">
+        <button type="button" id="student-previous" class=" text-center
+                 mt-4
+                bg-[#9CB687]
+                py-1 px-2
+                rounded-md
+                hover:bg-[#7B9268]
+            cursor-pointer
     " disabled>
             Previous
         </button>
         <span id="student-page" style="font-size: 0.9rem; font-weight: 600;">
             Page 1
         </span>
-        <button type="button" id="student-next" 
-        class=
-    "bg-[#0353a4] hover:bg-[#023e7d]
-    text-white
-    px-2 py-1
-    rounded-md
+        <button type="button" id="student-next" class="text-center
+                 mt-4
+                bg-[#9CB687]
+                py-1 px-2
+                rounded-md
+                hover:bg-[#7B9268]
     cursor-pointer
     " disabled>
             Next
@@ -79,7 +77,7 @@
             if (!data.students || data.students.length === 0) {
                 return `
                     <tr>
-                        <td colspan="5">No students found.</td>
+                        <td colspan="5" class="border border-gray-300 dark:border-gray-700">No students found.</td>
                     </tr>
                 `;
             }
@@ -88,14 +86,35 @@
             data.students.forEach(student => {
                 studentTableRows += `
                     <tr>
-                        <td><span class="id-pill">#${student.id}</span></td>
-                        <td><strong>${escapeStudentHtml(student.name)}</strong></td>
-                        <td>${escapeStudentHtml(student.email)}</td>
-                        <td>${escapeStudentHtml(student.phone ?? '-')}</td>
-                        <td>
-                            <div class="actions-group">
-                                <a href="/students/${student.id}" class="btn btn-secondary btn-sm">View</a>
-                                <a href="/students/${student.id}/edit" class="btn btn-secondary btn-sm">Edit</a>
+                        <td class="border border-gray-300 dark:border-gray-700"><span class="id-pill">${student.id}</span></td>
+                        <td class="border border-gray-300 dark:border-gray-700"><strong>${escapeStudentHtml(student.name)}</strong></td>
+                        <td class="border border-gray-300 dark:border-gray-700">${escapeStudentHtml(student.email)}</td>
+                        <td class="border border-gray-300 dark:border-gray-700">${escapeStudentHtml(student.phone ?? '-')}</td>
+                        <td class="border border-gray-300 dark:border-gray-700">
+                            <div class="">
+                                <a href="/students/${student.id}" 
+                                class="
+                                 text-center
+                 mt-4
+                bg-[#9CB687]
+                py-1 px-2
+                rounded-md
+                hover:bg-[#7B9268]
+            cursor-pointer
+                                ">
+                                View
+                                </a>
+                                <a href="/students/${student.id}/edit" 
+                                class=" text-center
+                 mt-4
+                bg-[#9CB687]
+                py-1 px-2
+                rounded-md
+                hover:bg-[#7B9268]
+            cursor-pointer
+            ">
+                                Edit
+                                </a>
                             </div>
                         </td>
                     </tr>
@@ -159,7 +178,7 @@
                 console.error('[Student Fetch] Error:', error);
                 tableBody.innerHTML = `
                     <tr>
-                        <td colspan="5" style="color: #dc2626;">Failed to load students. Please try again.</td>
+                        <td colspan="5" class="border border-gray-300 dark:border-gray-700" style="color: #dc2626;">Failed to load students. Please try again.</td>
                     </tr>
                 `;
             }

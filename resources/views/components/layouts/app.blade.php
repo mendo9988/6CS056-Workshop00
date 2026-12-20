@@ -6,11 +6,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{$title}} | Training Institue</title>
-    <link rel="stylesheet" href="{{ asset('css/app.css') }}">
+
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body 
-class="bg-gray-500 
+class="
+min-h-screen
+bg-[#FBF9CA]
+bg-[radial-gradient(#d1c89e_3.9px,transparent_3.5px)] [background-size:40px_40px]
 h-dvh 
 flex flex-col gap-5
 ">
@@ -18,6 +21,7 @@ flex flex-col gap-5
     <main class="flex-1 w-full  
     sm:px-6 lg:px-8 py-30
     w-full max-w-2xl mx-auto 
+
     space-y-5
     rounded-md 
     shadow-sm

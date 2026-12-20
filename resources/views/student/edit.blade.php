@@ -3,7 +3,8 @@
     class="text-4xl 
             font-bold
             text-[#001845]
-            text-center"
+            text-center text-shadow-md
+            "
     >Edit Student</h1>
 
     <form action="{{ route('students.update', $student) }}" method="POST">
@@ -13,7 +14,7 @@
         <!-- <x-students.form :student="$student" /> -->
 
         <button type="submit" class=
-    "bg-[#0353a4] hover:bg-[#023e7d]
+    "bg-[#AA87AF] hover:bg-[#66547C]
     text-white
     px-2 py-1
     rounded-md
