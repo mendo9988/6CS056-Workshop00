@@ -2,7 +2,7 @@
     <div class="
     w-full max-w-md mx-auto
     flex justify-evenly shadow-lg
-    bg-[#F3F6F4] rounded-lg border">
+    bg-[#F3F6F4] rounded-lg border ">
         <div class="card-body">
             <div class="text-center">
 
@@ -14,11 +14,12 @@
                     </h1>
                 <p class="">Join the Training Institute portal to manage courses & students</p>
             </div>
+            <div class="px-8 py-7" >
 
-            <form method="POST" action="{{ route('register') }}">
-                @csrf
+                <form method="POST" action="{{ route('register') }}">
+                    @csrf
 
-                <x-form-input name="name" label="Full Name" placeholder="Shrinkhala Khatiwada" required />
+                <x-form-input name="name" label="Full Name" placeholder="Sita Shrestha" required />
                 <x-form-input name="email" label="Email Address" type="email" placeholder="name@institute.edu.np" required />
                 <x-form-input name="password" label="Password" type="password" placeholder="Minimum 8 characters" required />
                 <x-form-input name="password_confirmation" label="Confirm Password" type="password" placeholder="Re-enter password" required />
@@ -43,6 +44,7 @@
                 rounded-md
                 hover:bg-[#7B9268]"
                 >Sign in</a>
+            </div>
             </div>
         </div>
     </div>

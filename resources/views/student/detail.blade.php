@@ -1,7 +1,7 @@
 <x-layouts.app title="Student Details">
     <div class="text-xl space-y-4">
 
-        <h1>Student Details</h1>
+        <h1 class="font-bold text-center text-5xl">Student Details</h1>
 
     <p>
         <strong>ID:</strong>

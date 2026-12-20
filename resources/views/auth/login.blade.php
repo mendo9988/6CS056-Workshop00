@@ -1,5 +1,5 @@
 <x-layouts.app title="Login" :narrow="true">
-    <div class="shadow-lg bg-[#F3F6F4] rounded-lg border">
+    <div class="shadow-lg bg-[#F3F6F4]  w-full max-w-md border rounded-xl p-6 sm:p-8>
         <div class="justify-evenly">
             <div class="text-center">
                 <h1 class=" font-bold
