@@ -2,7 +2,15 @@
     <h1 class="text-3xl font-semibold text-red-600">tailwind css is working</h1>
 
     <h1>Students</h1>
-    <a href="{{ route('students.create') }}" class="btn">Create Student</a>
+    <a href="{{ route('students.create') }}" 
+    class=
+    "bg-[#0353a4] hover:bg-[#023e7d]
+    text-white
+    px-2 py-1
+    rounded-md
+    cursor-pointer
+    "
+    >Create Student</a>
     <div class="form-group" style="max-width: 380px; margin-bottom: 1.25rem;">
         <label for="student-search">Search Students</label>
         <input
@@ -29,13 +37,27 @@
     </table>
 
     <div id="student-pagination" style="display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; margin-top: 1.25rem;">
-        <button type="button" id="student-previous" class="btn btn-secondary btn-sm" disabled>
+        <button type="button" id="student-previous" 
+        class=
+    "bg-[#0353a4] hover:bg-[#023e7d]
+    text-white
+    px-2 py-1
+    rounded-md
+    cursor-pointer
+    " disabled>
             Previous
         </button>
         <span id="student-page" style="font-size: 0.9rem; font-weight: 600;">
             Page 1
         </span>
-        <button type="button" id="student-next" class="btn btn-secondary btn-sm" disabled>
+        <button type="button" id="student-next" 
+        class=
+    "bg-[#0353a4] hover:bg-[#023e7d]
+    text-white
+    px-2 py-1
+    rounded-md
+    cursor-pointer
+    " disabled>
             Next
         </button>
     </div>

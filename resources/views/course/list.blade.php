@@ -1,6 +1,13 @@
 <x-layouts.app title="Courses">
     <h1>Courses</h1>
-    <a href="{{ route('courses.create') }}" class="btn">Create Course</a>
+    <a href="{{ route('courses.create') }}" 
+    class=
+    "bg-[#0353a4] hover:bg-[#023e7d]
+    text-white
+    px-2 py-1
+    rounded-md
+    cursor-pointer
+    ">Create Course</a>
 
         <!-- adding search part -->
          <div class="form-group">
@@ -88,7 +95,13 @@
                             <form action="/courses/${course.id}" method="POST" style="display:inline;" onsubmit="return confirm('Are you sure you want to delete this record?')">
                                 <input type="hidden" name="_token" value="${csrfToken}" autocomplete="off">
                                 <input type="hidden" name="_method" value="DELETE">
-                                <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+                                <button type="submit" class=
+    "bg-[#0353a4] hover:bg-[#023e7d]
+    text-white
+    px-2 py-1
+    rounded-md
+    cursor-pointer
+    ">Delete</button>
                             </form>
                         </div>
                     </td>

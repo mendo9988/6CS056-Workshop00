@@ -11,8 +11,10 @@ flex flex-col">
         class="
         text-[#001233]
         px-1 py-1
-        w-screen
-        border-2
+        w-full
+        border-2 border-gray-300
+        focus:border-blue-500
+        focus:ring-2
         rounded-md
         bg-white">
         @error($name)

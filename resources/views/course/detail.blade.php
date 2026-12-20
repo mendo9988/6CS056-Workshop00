@@ -1,4 +1,6 @@
 <x-layouts.app title="Course Details" :narrow="true">
+    <div 
+     class="text-xl space-y-4">
     <div class="page-header">
         <div>
             <h1 class="page-title">{{ $course->name }}</h1>
@@ -12,17 +14,16 @@
 
     <x-alert />
 
-    <div class="card">
-        <div class="card-body">
-            <div class="detail-grid">
-                <div class="detail-item">
-                    <div class="detail-label">Course ID</div>
-                    <div class="detail-value">#{{ $course->id }}</div>
+
+            <div class="">
+                <div class="">
+                    <h1 >Course ID</h1>
+                    <p >#{{ $course->id }}</p>
                 </div>
 
-                <div class="detail-item">
-                    <div class="detail-label">Status</div>
-                    <div class="detail-value">
+                <div class="">
+                    <div class="">Status</div>
+                    <div class="">
                         @if($course->is_active)
                             <span class="badge badge-active">Active</span>
                         @else
@@ -54,7 +55,7 @@
                     <div class="detail-label">Description</div>
                     <div class="detail-value">{{ $course->description ?? 'No description provided.' }}</div>
                 </div>
-            </div>
+          
         </div>
     </div>
 </x-layouts.app>

@@ -9,9 +9,19 @@
     <link rel="stylesheet" href="{{ asset('css/app.css') }}">
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-gray-500 h-dvh flex flex-col gap-5">
+<body 
+class="bg-gray-500 
+h-dvh 
+flex flex-col gap-5
+">
     @include('partials.navbar')
-    <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+    <main class="flex-1 w-full  
+    sm:px-6 lg:px-8 py-30
+    w-full max-w-2xl mx-auto 
+    space-y-5
+    rounded-md 
+    shadow-sm
+    text-xl">
         <x-alert />
         {{ $slot }}
 

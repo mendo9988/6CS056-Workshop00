@@ -1,5 +1,7 @@
 <x-layouts.app title="Student Details">
-    <h1>Student Details</h1>
+    <div class="text-xl space-y-4">
+
+        <h1>Student Details</h1>
 
     <p>
         <strong>ID:</strong>
@@ -18,5 +20,6 @@
     <a href="{{ route('students.edit', $student) }}" class="btn">Edit Student</a>
     <a href="{{ route('students.index') }}">Back to Students</a>
 
+        </div>
 
 </x-layouts.app>
